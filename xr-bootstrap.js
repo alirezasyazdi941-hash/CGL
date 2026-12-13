@@ -39,6 +39,8 @@ export async function initCglXrStage(callbacks) {
                 continue;
             el.remove();
         }
+        const xr = document.getElementById('cgl-xr-root');
+        if (xr) for (const el of Array.from(xr.children)) { if (el.tagName !== 'CANVAS') el.remove(); }
     };
     const initP = xb.init(options);
     const timedOut = await Promise.race([
