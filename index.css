@@ -905,3 +905,21 @@ img, svg, canvas { max-width: 100%; }
 .cgl-subbar { min-width: 0; }
 .cgl-subbar-meta { min-width: 0; max-width: 100%; overflow-wrap: anywhere; word-break: break-word; }
 .cgl-subbar-meta > * { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+
+/* Mobile drawer fix: solid background, starts right under the top bar, fully scrollable above browser toolbars */
+@media (max-width: 820px) {
+  .cgl-rail {
+    top: calc(var(--header-h) + env(safe-area-inset-top)) !important;
+    bottom: 0;
+    z-index: 60;
+    background-color: #04070b !important;
+    border-inline-end: 1px solid var(--void-hairline-strong);
+    box-shadow: 0 0 0 100vmax rgba(4, 7, 11, 0.55);
+    padding-bottom: calc(110px + env(safe-area-inset-bottom));
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .cgl-rail:not(.mobile-open) { box-shadow: none; visibility: hidden; transition: transform 200ms var(--ease-cinematic), visibility 0s linear 200ms; }
+  .cgl-rail.mobile-open { visibility: visible; transition: transform 200ms var(--ease-cinematic); }
+}
+@media (max-width: 820px) { .cgl-rail { height: auto !important; } }
