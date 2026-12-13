@@ -13,4 +13,4 @@ Fully static, no server, no Node, no build step. Every file sits in the repo roo
 - File naming: `core-*.js`, `engines-*.js`, `ui-*.js`, `xr-*.js` mirror the original `src/` folders; `app.js` is the entry point.
 - Original TypeScript sources are not included here; keep your original project zip as the editable source.
 
-See `LICENSE` and `CITATION.cff`.
+See `LICENSE` and `CITATION.cff`..
