@@ -12,7 +12,7 @@ export async function initCglXrStage(callbacks) {
     // Keep 100% offline-compatible VR void background without external CDN room GLBs
     options.enableVR();
     options.enableReticles();
-    options.enableHands();
+    // Hand tracking pulls extra MediaPipe models from external hosts and can stall init on slow/filtered networks.
     // Disable automatic full-screen XRButtonWrapper and simulator side panels so VOID CINEMA UI owns the viewport
     options.xrButton.enabled = false;
     options.enableSimulator = true;
@@ -30,7 +30,26 @@ export async function initCglXrStage(callbacks) {
         options.canvas = canvas;
     }
     xb.add(spatialScene);
-    await xb.init(options);
+    // Never let a stalled asset download leave an endless loading spinner over the 2D lab.
+    const dropOverlays = () => {
+        for (const el of Array.from(document.body.children)) {
+            if (el.id === 'cgl-xr-root' || el.id === 'cgl-app')
+                continue;
+            if (['SCRIPT', 'NOSCRIPT', 'STYLE', 'LINK'].includes(el.tagName))
+                continue;
+            el.remove();
+        }
+    };
+    const initP = xb.init(options);
+    const timedOut = await Promise.race([
+        initP.then(() => false),
+        new Promise((r) => setTimeout(() => r(true), 12000)),
+    ]);
+    if (timedOut) {
+        console.warn('XR Blocks init timed out; continuing with the 2D lab.');
+        dropOverlays();
+        initP.then(dropOverlays).catch(() => { });
+    }
     return spatialScene;
 }
 export async function tryEnterImmersiveXr() {

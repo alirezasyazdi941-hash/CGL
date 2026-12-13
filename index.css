@@ -876,7 +876,7 @@ body { -webkit-tap-highlight-color: transparent; }
 .cgl-shell-body > *:not(.cgl-rail) { min-width: 0; }
 .void-table-wrap { -webkit-overflow-scrolling: touch; max-width: 100%; }
 img, svg, canvas { max-width: 100%; }
-.void-input, input, select, textarea { font-size: 16px; } /* prevents iOS zoom-on-focus */
+.void-input, input, select, textarea { font-size: 16px; }
 
 @media (max-width: 820px) {
   .cgl-rail { top: calc(var(--header-h) + env(safe-area-inset-top) + 40px); padding-bottom: calc(32px + env(safe-area-inset-bottom)); }
@@ -902,7 +902,6 @@ img, svg, canvas { max-width: 100%; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 
-/* Long experiment names / SHA-256 hashes must wrap instead of clipping on phones */
 .cgl-subbar { min-width: 0; }
 .cgl-subbar-meta { min-width: 0; max-width: 100%; overflow-wrap: anywhere; word-break: break-word; }
 .cgl-subbar-meta > * { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
