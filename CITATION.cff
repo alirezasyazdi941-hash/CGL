@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use CGL (Compositional Generalization Laboratory) in your research, please cite it using this metadata."
+title: "CGL — Compositional Generalization Laboratory (Research Instrument No. 02)"
+authors:
+  - family-names: "Yazdi"
+    given-names: "Alireza"
+    affiliation: "Sharif University of Technology — Machine Learning Research Environment"
+type: software
+abstract: "A modular, browser-native, WebXR-capable scientific research laboratory for evaluating systematic, attribute-binding, relational, and structural compositional generalization in artificial intelligence."
+keywords:
+  - compositional generalization
+  - systematic generalization
+  - relational reasoning
+  - attribute binding
+  - statistical evaluation
+  - reproducibility
+license: MIT
+date-released: "2026-12-13"
